@@ -14,7 +14,7 @@ cp ../conf/000-default.conf /etc/apache2/sites-available/
 sudo a2enmod rewrite
 
 #Instalamos PHP
-sudo apt install php libapache2-mod-php php-mysql -y
+sudo apt install php libapache2-mod-php php-mysql php-zip -y
 
 #Reiniciamos el servicio de Apache para aplicar los cambios
 systemctl restart apache2
