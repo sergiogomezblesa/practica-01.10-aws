@@ -54,10 +54,10 @@ wp option update whl_page "$WORDPRESS_LOGIN_URL" --path=/var/www/html --allow-ro
 chown -R www-data:www-data /var/www/html
 
 # Copiamos el archivo .htaccess
-cp ../htaccess/.htaccess /var/www/html
+cp ../.htaccess/.htaccess /var/www/html
 
 # Configuramos WordPress para que funcione correctamente con HTTPS
-sed -i "/DB_COLLATE/a $_SERVER['HTTPS'] = 'on';" /var/www/html/wp-config.php
+sed -i "/DB_COLLATE/a \$_SERVER\['HTTPS'\] = 'on';" /var/www/html/wp-config.php
 
 # Asignamos los permisos correctos a los archivos de WordPress
 chown -R www-data:www-data /var/www/html
