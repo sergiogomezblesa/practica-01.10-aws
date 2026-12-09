@@ -1,6 +1,6 @@
 #!/bin/bash
 set -ex
-
+source .env
 #Actualizar repositorios
 apt update
 
@@ -22,5 +22,6 @@ systemctl restart apache2
 #Copiamos el archivo index.php a la carpeta raiz del servidor web
 cp ../php/index.php /var/www/html
 
-#Cambiamos el propietario y el grupo de la carpeta /var/www/html a www-data
-sudo chown -R www-data:www-data /var/www/html
+mount ${NFS_SERVER_IP}:/var/www/html /var/www/html
+
+echo "${NFS_SERVER_IP}:/var/www/html /var/www/html nfs auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0" >> /etc/fstab

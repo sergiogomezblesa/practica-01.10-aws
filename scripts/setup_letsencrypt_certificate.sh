@@ -1,6 +1,5 @@
 #!/bin/bash
 set -exu
-
 set -a
 source .env
 

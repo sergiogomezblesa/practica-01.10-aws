@@ -24,7 +24,6 @@ wp core download \
   --path=/var/www/html \
   --allow-root
 
-
 # Creamos el archivo de configuracion de WordPress
 wp config create \
   --dbname=$WORDPRESS_DB_NAME \
@@ -44,14 +43,22 @@ wp core install \
   --path=/var/www/html \
   --allow-root  
 
+# Configuramos los enlaces permanentes
+  wp rewrite structure '/%postname%/' \
+  --path=/var/www/html \
+  --allow-root
+
 # Instalamos el plugin WPS Hide Login
 wp plugin install wps-hide-login --activate --path=/var/www/html --allow-root
 
 # Actualizamos la URL de inicio de sesión de WordPress
 wp option update whl_page "$WORDPRESS_LOGIN_URL" --path=/var/www/html --allow-root
 
-# Asignamos los permisos correctos a los archivos de WordPress
-chown -R www-data:www-data /var/www/html
+# Instalamos un theme
+wp theme install forest-safari --activate --path=/var/www/html/ --allow-root
+
+# Instalamos un plugin 
+wp plugin install resolai-ai-customer-support --activate --path=/var/www/html/ --allow-root
 
 # Copiamos el archivo .htaccess
 cp ../.htaccess/.htaccess /var/www/html
